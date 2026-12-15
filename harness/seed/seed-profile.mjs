@@ -153,6 +153,25 @@ async function createSchemas() {
   }
 }
 
+// The localization resolve route is public and serves only types the reserved
+// role @anonymous may read, so without this rule every resolve answers 404.
+// Older engines refuse the write with 402 unless search is licensed, and
+// there the run goes on with resolve measured as failing.
+async function grantAnonymousRead() {
+  const types = new Set();
+  for (const t of profile.traffic.filter((t) => t.needs === 'localization')) {
+    for (const m of t.path.matchAll(/\{id:([a-z0-9_]+)\}/g)) types.add(m[1]);
+  }
+  for (const name of types) {
+    const res = await api('POST', '/api/admin/permissions', { role: '@anonymous', schema_name: name, actions: ['read'] });
+    if (res.status === 402) {
+      console.error(`  warn: grant @anonymous read on ${name} -> 402, so resolve answers 404 on this engine`);
+    } else if (!res.ok && res.status !== 409) {
+      fail(`grant @anonymous read on ${name} failed (${res.status}): ${(await res.text()).slice(0, 200)}`);
+    }
+  }
+}
+
 // A schema stays invisible to the read router for a fraction of a second after
 // the apply returns, so seeding straight into it fails on a cold database and
 // succeeds on a warm one.
@@ -277,6 +296,7 @@ await auth();
 await checkPaidCondition();
 await applyPresets();
 await createSchemas();
+await grantAnonymousRead();
 for (const sc of orderSchemas()) {
   const count = profile.seed[sc.name] || 0;
   if (count > 0) await seedType(sc, count);
