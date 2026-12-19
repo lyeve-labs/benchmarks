@@ -22,7 +22,7 @@ jobs:
           # setup-node 5 restores a pnpm store when package.json names a
           # packageManager. This job installs nothing, so it stays off.
           package-manager-cache: false
-          node-version: 26.12.1
+          node-version: 26.15.1
 
       - name: Validate registries + results shape
         run: node tools/validate.mjs
