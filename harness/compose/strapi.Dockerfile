@@ -2,8 +2,8 @@
 # (which carries the article and category content types).
 # Strapi 5.6.0 declares Node 22 at most, so pnpm warns on Node 26. The app
 # builds and starts on it all the same.
-# node:26.12.1-alpine
-FROM node@sha256:40cd011b55415bc894e45b02fdd5a5dfde056921b7d23a64c74f80497af48797
+# node:26.15.1-alpine
+FROM node@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33
 WORKDIR /app
 RUN apk add --no-cache wget
 # Node 26 ships no corepack, so pnpm comes from the registry at the version
