@@ -15,8 +15,8 @@ reproduced, or challenged.
 > **Correction, 2026-09-04:** that rule held, but some figures measured the
 > wrong request. The harness drove the engine with a filter syntax it does not
 > have, so the filter scenarios returned unfiltered lists. Every figure was
-> re-measured on 2026-09-25 with the corrected harness; see
-> [results/ERRATA.md](./results/ERRATA.md) for what changed and why.
+> measured again on 2026-09-25 and 2026-09-26 with the corrected harness.
+> [results/ERRATA.md](./results/ERRATA.md) says what changed and why.
 
 ---
 
@@ -33,29 +33,54 @@ reproduced, or challenged.
 | [`results/results.json`](./results/results.json) | Canonical machine-readable results of the head-to-head on one capable machine. |
 | [`results/RESULTS.md`](./results/RESULTS.md) | Human-readable report, generated from `results.json`. |
 | [`results/ERRATA.md`](./results/ERRATA.md) | Corrections to figures we have published, with the measurements that prove them. |
-| [`tools/`](./tools/) | The generator (`generate-report.mjs`) and the k6-output parser (`collect.mjs`). |
+| [`tools/`](./tools/) | The report generators (`generate-report.mjs`, `small-report.mjs`), the k6-output parser (`collect.mjs`) and the shape check (`validate.mjs`). |
 
 ---
 
 ## Quickstart
 
-```bash
-# 0. Prerequisites: Docker, Docker Compose, k6, Node 26. pnpm is the only package manager.
-make doctor                      # check your machine has what it needs
+You need Docker with Compose, k6 and Node 26. The repository has no packages
+to install.
 
-# 1. Run one scenario against one target
-make run TARGET=lyeve SCENARIO=S01
+1. Check your machine:
 
-# 2. Run the full sweep against every self-hostable target
-make sweep
+   ```bash
+   make doctor
+   ```
 
-# 3. Regenerate results.json + RESULTS.md from the raw output
-make report
-```
+   It prints a check mark beside docker, node, k6 and compose, and ends with
+   `ready to run benchmarks`. A warning line says S05 (login) reads pending on
+   a stock LyEve install, which limits logins to five per fifteen minutes per
+   address.
 
-No Docker or k6 on this machine? `make report` still works. It regenerates the
-report from whatever is already in `results/raw/` (and the committed LyEve
-baseline), so you can iterate on the report without re-running the load tests.
+2. Run one scenario against one target:
+
+   ```bash
+   make run TARGET=lyeve SCENARIO=S01
+   ```
+
+   When it finishes it prints `done →` and its directory, `results/raw/<run-id>/`.
+
+3. Run every scenario against every self-hostable target:
+
+   ```bash
+   make sweep
+   ```
+
+4. Regenerate `results/results.json` and `results/RESULTS.md` from the raw
+   output:
+
+   ```bash
+   make report
+   ```
+
+   It prints `report: wrote results/results.json + results/RESULTS.md` and
+   how many figures are measured and pending.
+
+`make report` needs neither Docker nor k6. It rebuilds the report from what is
+already in `results/raw/` and the committed LyEve baseline, so you can work on
+the report without running the load tests again. `make help` lists every
+target.
 
 ---
 
@@ -72,7 +97,7 @@ make small TARGET=lyeve HOST=root@203.0.113.10 KEY=~/.ssh/bench-vm PROVIDER=<pro
 
 The server needs SSH as root, or as a user with passwordless sudo, and the same
 CPU architecture as your machine. The harness installs Docker there if it is
-missing and copies only the target's compose file and images. It measures the
+missing and puts only the target's compose file and images there. It measures the
 boot, idle memory and one read scenario at rising rates, then removes
 everything it brought. A target that fails to boot is a result, recorded with
 the reason the server shows. Each run lands in
@@ -92,11 +117,11 @@ the reason the server shows. Each run lands in
 ### Campaigns
 
 A campaign runs every self-hosted target on every read scenario against one
-server, three times each, and reports each figure as the median of its runs
+server, three times each. It reports each figure as the median of its runs,
 with the lowest and highest. Put the load generator in the server's region,
 on the same provider's network if you can, and run the sweep there. The
 machine that holds the images (the one that built Strapi and Payload) puts
-them on the server first, so the load generator needs only the Docker CLI,
+them on the server first. The load generator then needs only the Docker CLI,
 Node and k6:
 
 ```bash
@@ -109,14 +134,14 @@ make small-sweep HOST=ubuntu@10.0.1.20 KEY=~/.ssh/bench.pem \
 make small-report
 ```
 
-The sweep reboots the server before every run and waits until it is quiet,
-masks its timers and holds its snap refreshes until it ends, and resumes where
-it stopped when it runs again with the same `CAMPAIGN`. If it stops without
+The sweep reboots the server before every run and waits until it is quiet.
+It masks the server's timers and holds its snap refreshes until it ends. Run
+it again with the same `CAMPAIGN` and it resumes where it stopped. If it stops without
 restoring the timers, `harness/small-sweep.sh --restore` does. `make
-small-report` summarizes every run again from its raw files and writes
+small-report` summarizes every run again from its raw files. It writes
 [`results/SMALL.md`](./results/SMALL.md) and `results/small.json`, newest
-campaign first, so a new engine release or another provider's plan reads beside
-the campaigns before it. To measure another engine image, set `LYEVE_IMAGE` for
+campaign first, so a new engine release or another provider's plan reads
+beside the campaigns before it. To measure another engine image, set `LYEVE_IMAGE` for
 both commands.
 
 | Variable | Default | Meaning |
@@ -150,20 +175,29 @@ The small-server campaigns run LyEve, Directus, Strapi and Payload each alone
 on an AWS t2.micro, one virtual CPU and 1 GB, in three rounds.
 [`results/SMALL.md`](./results/SMALL.md) holds every campaign, newest first.
 
-The head-to-head is **measured for four engines**: LyEve, Directus 11, Strapi 5,
-and Payload 3, across image size, idle memory, cold start, and all five
-scenarios (S01-S05), every target in the same local Docker environment. Each
-figure is the median of the clean runs (three for LyEve, four for each
-competitor), each on a fresh stack, with the lowest and highest beside it. The machine, the engine commit and the method are in
+The head-to-head is **measured for four engines**: LyEve, Directus 11, Strapi 5
+and Payload 3. It covers image size, idle memory, cold start and all five
+scenarios (S01 to S05), with every target in the same local Docker environment. Each
+figure is the median of four clean runs of each target, each on a fresh
+stack, with the lowest and highest beside it. The machine, the engine commit
+and the method are in
 [`results/rig.json`](./results/rig.json). Login (S05) reads pending for LyEve
 and Strapi, whose stock configurations both rate-limit it. LyEve's
 internal micro-benchmarks (auth, DB, middleware) are measured separately. The
 sustained-throughput REST rows are still published as **targets** and get
 promoted to `measured` once the sweep runs on the Hetzner reference host. Hosted,
-vendor-run platforms (SaaS) stay context-only, because we can't run them on our host, so
-we never put them in a "measured on the same rig" column. A cell reads `pending`
+vendor-run platforms (SaaS) stay context-only. We can't run them on our host,
+so we never put them in a "measured on the same rig" column. A cell reads `pending`
 when a run hasn't happened or blew the error budget, never a guess. Follow
 [`results/RESULTS.md`](./results/RESULTS.md) for the live state.
+
+---
+
+## Contributing
+
+The repository has two long-lived branches. `main` holds the published
+releases, and `dev` is where work lands. Branch from `dev`, and open your pull
+request against `dev`. Both branches take merge commits only.
 
 ---
 
