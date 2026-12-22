@@ -8,6 +8,25 @@ Each release adds one self-hosted competitor to the head-to-head, measured throu
 the same rig: Directus first, then Strapi, then Payload. The full table with every
 value and its provenance badge lives in [`results/RESULTS.md`](./results/RESULTS.md).
 
+## [0.10.1] - 2026-12-22
+
+### Fixed
+
+- The small-server report counts a run as failed when its app stopped during
+  the steps or k6 did not measure one of its steps. Both read as runs that
+  kept up before. `results/small.json` carries both counts beside the other
+  failure reasons.
+- Payload and Strapi install from a frozen pnpm lockfile, so each run
+  installs the versions the harness names.
+- The localization profile's seed grants visitors read on its pages, so the
+  resolve scenario reads pages a visitor may see.
+
+### Changed
+
+- Node moves to 26.15.1, the December security release.
+- The CI actions still on Node 20 move to their Node 24 releases.
+- The README is corrected and says how to contribute.
+
 ## [0.10.0] - 2026-10-26
 
 ### Added
