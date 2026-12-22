@@ -111,6 +111,13 @@ const STEP_FIELDS = [
 const trouble = (r) => r.boot?.container?.oomKilled || r.end?.oomKilled || r.end?.restarts > 0
   || r.boot?.container?.oomKernelLines?.length > 0 || r.end?.oomKernelLines?.length > 0;
 
+// A run whose application was no longer running before a step, and one in
+// which k6 measured nothing at a step. Each stopped the steps for a reason
+// other than the target missing its budget. A run that shows a kill or a
+// restart already counts as killed.
+const appStopped = (r) => /^app-not-running\b/.test(r.load?.stopped || '') && !trouble(r);
+const stepUnmeasured = (r) => (r.load?.stopped === 'no k6 summary' || r.load?.steps?.some((s) => s.reason)) && !trouble(r);
+
 function scenarioResult(id, runs, voids) {
   const booted = runs.filter((r) => r.boot?.status === 'ok' && r.load);
   const measured = booted.filter((r) => r.load.reason !== 'seed-failed');
@@ -125,6 +132,8 @@ function scenarioResult(id, runs, voids) {
     killed: runs.filter(trouble).length,
     // A run whose kernel lines show a kill already counts above.
     unanswered: runs.filter((r) => r.end?.status === 'unanswered' && !trouble(r)).length,
+    appStopped: measured.filter(appStopped).length,
+    stepUnmeasured: measured.filter(stepUnmeasured).length,
     offeredRates: tally(measured.map((r) => r.load.offeredRates.join(' '))).map((x) => x.value),
     // A run that kept up at no rate counts as 0.
     highestRateKeptUp: spread(measured.map((r) => r.load.highestRateKeptUp ?? 0), lowerMedian),
@@ -243,8 +252,9 @@ const scenarioTitle = (id) => scenariosDoc.scenarios.find((s) => s.id === id)?.t
 
 // The highest rate a scenario kept up, with the runs that measured nothing
 // because the target did not boot or did not take the seed, those that ended
-// in a kill or a restart or after whose steps the server did not answer, and
-// the void runs set aside.
+// in a kill or a restart or after whose steps the server did not answer, those
+// whose application stopped or whose step k6 did not measure, and the void
+// runs set aside.
 function keptUp(s) {
   const voided = s.voided.reduce((n, v) => n + v.runs, 0);
   const failed = [
@@ -252,6 +262,8 @@ function keptUp(s) {
     s.seedFailed && `seeding failed in ${s.seedFailed} of ${s.runs} runs`,
     s.killed && `killed for memory or restarted in ${s.killed} of ${s.runs} runs`,
     s.unanswered && `the server did not answer after the steps in ${s.unanswered} of ${s.runs} runs`,
+    s.appStopped && `the application stopped running during the steps in ${s.appStopped} of ${s.runs} runs`,
+    s.stepUnmeasured && `k6 did not measure a step in ${s.stepUnmeasured} of ${s.runs} runs`,
     voided && `${voided} void ${voided === 1 ? 'run' : 'runs'} set aside: ${s.voided.map((v) => (s.voided.length > 1 ? `${v.value} (${v.runs})` : v.value)).join(', ')}`,
   ].filter(Boolean);
   const figure = s.highestRateKeptUp ? cell(s.highestRateKeptUp, rate) : s.runs ? 'no run measured' : 'n/a';

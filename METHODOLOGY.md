@@ -414,7 +414,10 @@ the provider spreads over all of them instead of landing on one. Every run
 carries the campaign's name, and a stopped sweep resumes where it left off. A
 target that leaves the server unable to answer once its steps are over keeps
 its run, because every step was measured: the report says so beside the highest
-rate kept up, and the run's end state reads unknown. Before the next run the
+rate kept up, and the run's end state reads unknown. A run whose application
+stops running between steps, or in which k6 does not measure a step, keeps the
+steps it finished, and the report names it as failed beside the highest rate
+kept up. Before the next run the
 sweep waits up to 30 minutes for the server to answer again, because a server
 out of memory recovers once the kernel kills a process, which took 19 minutes
 in the first campaign. After that it stops, since only the provider can restart
