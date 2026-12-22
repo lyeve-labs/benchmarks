@@ -183,6 +183,8 @@
               "seedFailed": 0,
               "killed": 0,
               "unanswered": 0,
+              "appStopped": 0,
+              "stepUnmeasured": 0,
               "offeredRates": [
                 "25 50 100 200 300 500"
               ],
@@ -759,6 +761,8 @@
               "seedFailed": 0,
               "killed": 0,
               "unanswered": 0,
+              "appStopped": 0,
+              "stepUnmeasured": 0,
               "offeredRates": [
                 "25 50 100 200 300 500"
               ],
@@ -1335,6 +1339,8 @@
               "seedFailed": 0,
               "killed": 0,
               "unanswered": 0,
+              "appStopped": 0,
+              "stepUnmeasured": 0,
               "offeredRates": [
                 "25 50 100 200 300 500"
               ],
@@ -1958,6 +1964,8 @@
               "seedFailed": 0,
               "killed": 0,
               "unanswered": 0,
+              "appStopped": 0,
+              "stepUnmeasured": 0,
               "offeredRates": [
                 "25 50 100 200 300 500"
               ],
@@ -2352,6 +2360,8 @@
               "seedFailed": 0,
               "killed": 0,
               "unanswered": 0,
+              "appStopped": 0,
+              "stepUnmeasured": 0,
               "offeredRates": [
                 "25 50 100 200 300 500"
               ],
@@ -2570,6 +2580,8 @@
               "seedFailed": 0,
               "killed": 0,
               "unanswered": 0,
+              "appStopped": 0,
+              "stepUnmeasured": 0,
               "offeredRates": [
                 "25 50 100 200 300 500"
               ],
@@ -2923,6 +2935,8 @@
               "seedFailed": 0,
               "killed": 0,
               "unanswered": 0,
+              "appStopped": 0,
+              "stepUnmeasured": 0,
               "offeredRates": [
                 "25 50 100 200 300 500"
               ],
@@ -3405,6 +3419,8 @@
               "seedFailed": 0,
               "killed": 0,
               "unanswered": 0,
+              "appStopped": 0,
+              "stepUnmeasured": 0,
               "offeredRates": [
                 "25 50 100 200 300 500"
               ],
@@ -3799,6 +3815,8 @@
               "seedFailed": 0,
               "killed": 0,
               "unanswered": 0,
+              "appStopped": 0,
+              "stepUnmeasured": 0,
               "offeredRates": [
                 "25 50 100 200 300 500"
               ],
@@ -4240,6 +4258,8 @@
               "seedFailed": 0,
               "killed": 0,
               "unanswered": 0,
+              "appStopped": 0,
+              "stepUnmeasured": 0,
               "offeredRates": [
                 "25 50 100 200 300 500"
               ],
@@ -4810,6 +4830,8 @@
               "seedFailed": 0,
               "killed": 0,
               "unanswered": 0,
+              "appStopped": 0,
+              "stepUnmeasured": 0,
               "offeredRates": [
                 "25 50 100 200 300 500"
               ],
@@ -5204,6 +5226,8 @@
               "seedFailed": 0,
               "killed": 0,
               "unanswered": 0,
+              "appStopped": 0,
+              "stepUnmeasured": 0,
               "offeredRates": [
                 "25 50 100 200 300 500"
               ],
@@ -5865,6 +5889,8 @@
               "seedFailed": 0,
               "killed": 0,
               "unanswered": 0,
+              "appStopped": 0,
+              "stepUnmeasured": 0,
               "offeredRates": [
                 "25 50 100 200 300 500"
               ],
@@ -6441,6 +6467,8 @@
               "seedFailed": 0,
               "killed": 0,
               "unanswered": 0,
+              "appStopped": 0,
+              "stepUnmeasured": 0,
               "offeredRates": [
                 "25 50 100 200 300 500"
               ],
@@ -6929,6 +6957,8 @@
               "seedFailed": 0,
               "killed": 0,
               "unanswered": 0,
+              "appStopped": 0,
+              "stepUnmeasured": 0,
               "offeredRates": [
                 "25 50 100 200 300 500"
               ],
@@ -7552,6 +7582,8 @@
               "seedFailed": 0,
               "killed": 0,
               "unanswered": 0,
+              "appStopped": 0,
+              "stepUnmeasured": 0,
               "offeredRates": [
                 "25 50 100 200 300 500"
               ],
@@ -7858,6 +7890,8 @@
               "seedFailed": 0,
               "killed": 0,
               "unanswered": 0,
+              "appStopped": 0,
+              "stepUnmeasured": 0,
               "offeredRates": [
                 "25 50 100 200 300 500"
               ],
@@ -8076,6 +8110,8 @@
               "seedFailed": 0,
               "killed": 0,
               "unanswered": 0,
+              "appStopped": 0,
+              "stepUnmeasured": 0,
               "offeredRates": [
                 "25 50 100 200 300 500"
               ],
@@ -8429,6 +8465,8 @@
               "seedFailed": 0,
               "killed": 0,
               "unanswered": 0,
+              "appStopped": 0,
+              "stepUnmeasured": 0,
               "offeredRates": [
                 "25 50 100 200 300 500"
               ],
@@ -8911,6 +8949,8 @@
               "seedFailed": 0,
               "killed": 0,
               "unanswered": 0,
+              "appStopped": 0,
+              "stepUnmeasured": 0,
               "offeredRates": [
                 "25 50 100 200 300 500"
               ],
@@ -9305,6 +9345,8 @@
               "seedFailed": 0,
               "killed": 0,
               "unanswered": 0,
+              "appStopped": 0,
+              "stepUnmeasured": 0,
               "offeredRates": [
                 "25 50 100 200 300 500"
               ],
@@ -9746,6 +9788,8 @@
               "seedFailed": 0,
               "killed": 0,
               "unanswered": 0,
+              "appStopped": 0,
+              "stepUnmeasured": 0,
               "offeredRates": [
                 "25 50 100 200 300 500"
               ],
@@ -10316,6 +10360,8 @@
               "seedFailed": 0,
               "killed": 0,
               "unanswered": 0,
+              "appStopped": 0,
+              "stepUnmeasured": 0,
               "offeredRates": [
                 "25 50 100 200 300 500"
               ],
@@ -10710,6 +10756,8 @@
               "seedFailed": 0,
               "killed": 0,
               "unanswered": 0,
+              "appStopped": 0,
+              "stepUnmeasured": 0,
               "offeredRates": [
                 "25 50 100 200 300 500"
               ],
@@ -11371,6 +11419,8 @@
               "seedFailed": 0,
               "killed": 0,
               "unanswered": 0,
+              "appStopped": 0,
+              "stepUnmeasured": 0,
               "offeredRates": [
                 "25 50 100 200 300 500"
               ],
@@ -11947,6 +11997,8 @@
               "seedFailed": 0,
               "killed": 0,
               "unanswered": 1,
+              "appStopped": 0,
+              "stepUnmeasured": 0,
               "offeredRates": [
                 "25 50 100 200 300 500"
               ],
@@ -12435,6 +12487,8 @@
               "seedFailed": 0,
               "killed": 1,
               "unanswered": 0,
+              "appStopped": 0,
+              "stepUnmeasured": 0,
               "offeredRates": [
                 "25 50 100 200 300 500"
               ],
@@ -13058,6 +13112,8 @@
               "seedFailed": 0,
               "killed": 0,
               "unanswered": 0,
+              "appStopped": 0,
+              "stepUnmeasured": 0,
               "offeredRates": [
                 "25 50 100 200 300 500"
               ],
@@ -13364,6 +13420,8 @@
               "seedFailed": 0,
               "killed": 0,
               "unanswered": 0,
+              "appStopped": 0,
+              "stepUnmeasured": 0,
               "offeredRates": [
                 "25 50 100 200 300 500"
               ],
@@ -13582,6 +13640,8 @@
               "seedFailed": 0,
               "killed": 0,
               "unanswered": 0,
+              "appStopped": 0,
+              "stepUnmeasured": 0,
               "offeredRates": [
                 "25 50 100 200 300 500"
               ],
@@ -13935,6 +13995,8 @@
               "seedFailed": 0,
               "killed": 0,
               "unanswered": 0,
+              "appStopped": 0,
+              "stepUnmeasured": 0,
               "offeredRates": [
                 "25 50 100 200 300 500"
               ],
@@ -14417,6 +14479,8 @@
               "seedFailed": 0,
               "killed": 0,
               "unanswered": 0,
+              "appStopped": 0,
+              "stepUnmeasured": 0,
               "offeredRates": [
                 "25 50 100 200 300 500"
               ],
@@ -14811,6 +14875,8 @@
               "seedFailed": 0,
               "killed": 0,
               "unanswered": 0,
+              "appStopped": 0,
+              "stepUnmeasured": 0,
               "offeredRates": [
                 "25 50 100 200 300 500"
               ],
@@ -15252,6 +15318,8 @@
               "seedFailed": 0,
               "killed": 0,
               "unanswered": 0,
+              "appStopped": 0,
+              "stepUnmeasured": 0,
               "offeredRates": [
                 "25 50 100 200 300 500"
               ],
@@ -15822,6 +15890,8 @@
               "seedFailed": 0,
               "killed": 0,
               "unanswered": 0,
+              "appStopped": 0,
+              "stepUnmeasured": 0,
               "offeredRates": [
                 "25 50 100 200 300 500"
               ],
@@ -16216,6 +16286,8 @@
               "seedFailed": 0,
               "killed": 0,
               "unanswered": 0,
+              "appStopped": 0,
+              "stepUnmeasured": 0,
               "offeredRates": [
                 "25 50 100 200 300 500"
               ],
