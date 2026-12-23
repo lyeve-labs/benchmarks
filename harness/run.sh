@@ -194,6 +194,17 @@ run_one() {
   BENCH_TOKEN="$(cat "$token_file" 2>/dev/null || true)"
   : > "$token_file"
   for s in "${scenarios[@]}"; do
+    # Postgres starts a timed checkpoint five minutes after boot, which is about
+    # when the write scenarios begin, and commits then wait on its log flushes.
+    # A checkpoint taken here restarts that timer for every target alike, so no
+    # write window measures one.
+    if [[ "$(jget "$SCENARIOS_JSON" "d.scenarios.find(x=>x.id==='$s')?.category")" == "write" ]]; then
+      if docker compose -f "$compose_file" exec -T db sh -c 'psql -q -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c CHECKPOINT' >/dev/null; then
+        log "[$target/$s] checkpoint taken before the write window"
+      else
+        warn "[$target/$s] CHECKPOINT failed, so this write window may meet a timed checkpoint"
+      fi
+    fi
     log "[$target/$s] warm-up ${WARMUP:-10s} (discarded)"
     K6_QUIET=1 _k6 "$target" "$s" "$base_url" "$out_dir" "${WARMUP:-10s}" "/dev/null" || true
 
