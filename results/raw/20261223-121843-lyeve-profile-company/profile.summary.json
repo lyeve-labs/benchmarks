@@ -1,0 +1,309 @@
+{
+  "root_group": {
+    "path": "",
+    "id": "d41d8cd98f00b204e9800998ecf8427e",
+    "groups": {},
+    "checks": {
+      "company:page-read": {
+        "name": "company:page-read",
+        "path": "::company:page-read",
+        "id": "c034b71c115ad61f3c2b0c0ecbe5a894",
+        "passes": 3539,
+        "fails": 0
+      },
+      "company:team-list": {
+        "path": "::company:team-list",
+        "id": "8a03648be2d6af5c2257bd7558885bcd",
+        "passes": 1363,
+        "fails": 0,
+        "name": "company:team-list"
+      },
+      "company:page-by-slug": {
+        "path": "::company:page-by-slug",
+        "id": "3e582d0260408272ea089fd482b5dedd",
+        "passes": 1794,
+        "fails": 0,
+        "name": "company:page-by-slug"
+      },
+      "company:page-list": {
+        "id": "f6d6a61c768a4807affc8b6b372a03be",
+        "passes": 634,
+        "fails": 0,
+        "name": "company:page-list",
+        "path": "::company:page-list"
+      },
+      "company:openings-list": {
+        "name": "company:openings-list",
+        "path": "::company:openings-list",
+        "id": "4996bc483813c16eefe5efba7c0021de",
+        "passes": 1670,
+        "fails": 0
+      }
+    },
+    "name": ""
+  },
+  "metrics": {
+    "iteration_duration": {
+      "avg": 0.8696360635555562,
+      "min": 0.713937,
+      "med": 0.848101,
+      "p(95)": 1.024527,
+      "p(99)": 1.2119427000000003,
+      "max": 9.126217
+    },
+    "http_req_receiving": {
+      "max": 0.266979,
+      "avg": 0.049686835517547816,
+      "min": 0.02317,
+      "med": 0.039985,
+      "p(95)": 0.0978355,
+      "p(99)": 0.12117876999999996
+    },
+    "vus_max": {
+      "value": 38,
+      "min": 38,
+      "max": 38
+    },
+    "data_received": {
+      "count": 46803485,
+      "rate": 779318.9530404164
+    },
+    "vus": {
+      "value": 0,
+      "min": 0,
+      "max": 1
+    },
+    "http_req_waiting": {
+      "avg": 0.7075177373389591,
+      "min": 0.570838,
+      "med": 0.685682,
+      "p(95)": 0.8203265000000001,
+      "p(99)": 0.9646461999999982,
+      "max": 50.139268
+    },
+    "http_req_tls_handshaking": {
+      "max": 0,
+      "avg": 0,
+      "min": 0,
+      "med": 0,
+      "p(95)": 0,
+      "p(99)": 0
+    },
+    "http_req_duration{expected_response:true}": {
+      "avg": 0.766742857729897,
+      "min": 0.609308,
+      "med": 0.7392765,
+      "p(95)": 0.9127050000000001,
+      "p(99)": 1.0736247999999997,
+      "max": 50.236447
+    },
+    "data_sent": {
+      "count": 6079611,
+      "rate": 101230.83952857353
+    },
+    "http_req_blocked": {
+      "med": 0.00245,
+      "p(95)": 0.0035,
+      "p(99)": 0.010689699999999993,
+      "max": 0.259488,
+      "avg": 0.003097561083962688,
+      "min": 0.00166
+    },
+    "http_req_sending": {
+      "max": 0.153449,
+      "avg": 0.009538284873389606,
+      "min": 0.00556,
+      "med": 0.00901,
+      "p(95)": 0.012827000000000007,
+      "p(99)": 0.018226099999999915
+    },
+    "http_req_failed": {
+      "passes": 0,
+      "fails": 9004,
+      "thresholds": {
+        "rate<0.01": false
+      },
+      "value": 0
+    },
+    "checks": {
+      "passes": 9000,
+      "fails": 0,
+      "value": 1
+    },
+    "profile_latency": {
+      "avg": 0.7611493132222218,
+      "min": 0.609308,
+      "med": 0.7391965,
+      "p(95)": 0.9120969999999998,
+      "p(99)": 1.0695151000000005,
+      "max": 8.873949,
+      "thresholds": {
+        "p(95)<100": false
+      }
+    },
+    "profile_ok": {
+      "passes": 9000,
+      "fails": 0,
+      "thresholds": {
+        "rate>0.99": false
+      },
+      "value": 1
+    },
+    "http_reqs": {
+      "count": 9004,
+      "rate": 149.92447364071091
+    },
+    "http_req_connecting": {
+      "avg": 0.00031461494891159487,
+      "min": 0,
+      "med": 0,
+      "p(95)": 0,
+      "p(99)": 0,
+      "max": 0.108239
+    },
+    "http_req_duration": {
+      "min": 0.609308,
+      "med": 0.7392765,
+      "p(95)": 0.9127050000000001,
+      "p(99)": 1.0736247999999997,
+      "max": 50.236447,
+      "avg": 0.766742857729897
+    },
+    "iterations": {
+      "count": 9000,
+      "rate": 149.85787014286964
+    }
+  },
+  "setup_data": {
+    "pools": {
+      "site_team": {
+        "ids": [
+          "9b72ff33-0742-4ebb-9341-0aa56c890093",
+          "b4acf67d-748e-4d78-b7ca-0b8d2fa55765",
+          "11d9320b-6219-4ae1-847b-07487e5b70d9",
+          "91456f58-060a-428b-bff7-545b605d6db9",
+          "d9c555d1-8a04-4a80-9291-ea5a2afb1320",
+          "74f1fddc-aa6f-4675-ab1c-9c8a221de224",
+          "c90760f6-1ca2-43e9-9c82-15866404ae3d",
+          "340d9a71-6b83-4334-99e3-fd483c297023",
+          "4172626d-d64e-4d30-8534-c9a35158d284",
+          "da6e9e71-5c3e-4a43-ac49-c2a917d1acdc",
+          "131da3ce-3216-4075-a250-635304817395",
+          "7ad3adb1-300b-4828-b7cf-6b0d861dd633",
+          "02a9a17d-e821-4a65-a643-6393694876f7",
+          "dc7a706d-6efc-4ff6-800e-c69f6b1516d9",
+          "ddc377be-3036-4b17-a115-3686cbe2970f"
+        ],
+        "slugs": [
+          "site_team-14-flux",
+          "site_team-13-flux",
+          "site_team-12-flux",
+          "site_team-11-onyx",
+          "site_team-10-edge",
+          "site_team-9-pulse",
+          "site_team-8-ember",
+          "site_team-7-onyx",
+          "site_team-6-nova",
+          "site_team-5-nova",
+          "site_team-4-ember",
+          "site_team-3-edge",
+          "site_team-2-pulse",
+          "site_team-1-delta",
+          "site_team-0-nova"
+        ]
+      },
+      "site_openings": {
+        "ids": [
+          "4b8e859c-4e36-4197-96f8-624767632b67",
+          "72f85344-2fcb-42c4-a6ea-6a1b8e1f2ae8",
+          "3491998d-0abb-44cf-9f05-26f4fcb64337",
+          "b632ce13-f7ab-4061-a4e8-329e54d50de4",
+          "51b3bea2-f049-417c-8838-869233399074",
+          "8766ffa8-ae59-494a-8940-e60d5ce5211d",
+          "20ac3ce0-59c0-4537-84a9-e3dc2d1ab12c",
+          "6c369ce0-bac9-4f0c-88a6-d7845e18deec",
+          "be5639db-38b1-4002-a20a-a4019a9520da",
+          "6132e7b5-4cf7-4bcc-9194-ee1ba981b7fd"
+        ],
+        "slugs": [
+          "site_openings-9-onyx",
+          "site_openings-8-pulse",
+          "site_openings-7-lumen",
+          "site_openings-6-delta",
+          "site_openings-5-flux",
+          "site_openings-4-ember",
+          "site_openings-3-pulse",
+          "site_openings-2-edge",
+          "site_openings-1-delta",
+          "site_openings-0-atlas"
+        ]
+      },
+      "site_pages": {
+        "ids": [
+          "3d541a43-1af0-4669-a7fd-f692f0e40fa0",
+          "2a9f77ae-7533-4405-a8c0-d388e2777f16",
+          "c154d47d-3ff3-4192-a3fb-12d190aa1750",
+          "7fa980a1-6845-4c2f-9130-89ec3354fc2d",
+          "ba5e3bf7-7830-41de-be01-a5295ca8030a",
+          "e44222b2-d334-4dca-9b98-803c96be0352",
+          "206bb4ee-fd5d-46c2-8dcd-1c992f4e5ead",
+          "ba9022c4-a4bc-426e-a96c-18f25cfd98f8",
+          "8c997b00-4bde-43ca-ae2c-63e575d574b6",
+          "20a6399a-4da2-4e9e-839f-bee1e0fdd2f2",
+          "f3431bc1-e434-4ad3-983b-481e93adb933",
+          "4ee334bd-b9bd-4db3-aac9-05fed9fe7fff",
+          "e361ca24-e716-45c3-bd50-a70b6fccdb65",
+          "af1b4a74-ad1f-4071-9375-94c51057bd79",
+          "da01d0d8-a951-4e43-855d-fc4f223e44ae",
+          "87950119-a6e0-47c1-88ac-a81928770b8b",
+          "61cfe978-36d0-4b5f-99f6-181adc891563",
+          "900a7420-c3b2-4e60-8950-657075751f93",
+          "e49bacd2-f77c-46f5-9873-dfc32cddcc6c",
+          "d43badf7-238e-4c45-87d2-0c71c9b66370",
+          "cb28ab4c-b4f4-4c34-a835-a490de02098b",
+          "cf895e4c-fbd1-4f5d-ac8a-be73800b3d72",
+          "f78463e3-4297-47a3-a271-09cca3a0a204",
+          "7956805c-f103-4c03-8adf-697f6bdeb780",
+          "2cf03f24-ea24-47dc-a9ae-47e212b69c50",
+          "cd23035a-23c5-4150-a2d3-afb3d626f1c2",
+          "de908079-81ae-432f-8a7e-30fbd2230d49",
+          "42c79e11-59a6-4cc3-956f-7cfbf2515386",
+          "36f075e2-6be1-4363-bb17-4e3805f8d461",
+          "5a443058-132a-4501-80aa-13b8c0338d4e"
+        ],
+        "slugs": [
+          "site_pages-29-edge",
+          "site_pages-28-ember",
+          "site_pages-27-zephyr",
+          "site_pages-26-nova",
+          "site_pages-25-edge",
+          "site_pages-24-pulse",
+          "site_pages-23-edge",
+          "site_pages-22-lumen",
+          "site_pages-21-edge",
+          "site_pages-20-cobalt",
+          "site_pages-19-delta",
+          "site_pages-18-edge",
+          "site_pages-17-lumen",
+          "site_pages-16-onyx",
+          "site_pages-15-ember",
+          "site_pages-14-nova",
+          "site_pages-13-pulse",
+          "site_pages-12-onyx",
+          "site_pages-11-cobalt",
+          "site_pages-10-nova",
+          "site_pages-9-delta",
+          "site_pages-8-cobalt",
+          "site_pages-7-lumen",
+          "site_pages-6-pulse",
+          "site_pages-5-ember",
+          "site_pages-4-nova",
+          "site_pages-3-onyx",
+          "site_pages-2-cobalt",
+          "site_pages-1-delta",
+          "site_pages-0-lumen"
+        ]
+      }
+    }
+  }
+}

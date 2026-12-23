@@ -8,6 +8,10 @@ Each release adds one self-hosted competitor to the head-to-head, measured throu
 the same rig: Directus first, then Strapi, then Payload. The full table with every
 value and its provenance badge lives in [`results/RESULTS.md`](./results/RESULTS.md).
 
+## [Unreleased]
+
+- Re-measured every figure on the v0.69.2 engine image: the head-to-head, the application profiles and the micro-benchmarks.
+
 ## [0.10.1] - 2026-12-22
 
 ### Fixed
