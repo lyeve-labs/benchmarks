@@ -475,3 +475,33 @@ This sweep pulled `ghcr.io/lyeve-labs/lyeve-core:0.69.2` (revision `5edfa56`) an
 | Cold start | 335 ms | 376.5 ms | 2,272 ms (Strapi) |
 
 The binary is 93,098,108 bytes, the image unpacks to 99,336,192 bytes and its compressed amd64 layers are 35.1 MB, against 77,205,628, 82,964,480 and 30.2 MB for v0.55.0.
+
+This sweep ran on a different machine from section 14: a desktop with an
+AMD Ryzen 7 5700X (16 threads) and 61 GB of RAM, where the earlier sweeps
+ran on a laptop with an Intel Core Ultra 5 125H and 32 GB. Every target
+answered faster on it, not LyEve alone. Payload's p99 read-by-id fell from 8
+to 2.4 ms and its create from 7.8 to 3.5 ms. Much of each latency drop in
+the table is therefore the machine, and only the figures of one day compare
+like with like. On 2026-12-23 LyEve leads the strongest competitor on every
+latency, create included, at 1.7 against 3.5 ms.
+
+Create moved the most because it waits for its commit to reach the disk.
+PostgreSQL's pg_test_fsync took 116 µs per fdatasync on this desktop's NVMe,
+against 1.6 and 2.4 ms on two laptops of the earlier model. The harness
+changed too: before each write scenario's warm-up it now asks PostgreSQL for
+a checkpoint, so the seed's writes are flushed before the window rather than
+by a timed checkpoint inside it.
+
+Image size, idle memory and cold start moved beyond the spread, and all
+three are the engine's. Image size does not depend on the machine: the
+binary grew by 15,892,480 bytes and the image by 16,371,712. The engine
+links 53 plugins, against 51 in v0.55.0. To tell the engine from the machine
+for the other two, v0.55.0 booted six times beside v0.69.2 on this desktop
+on the evening of 2026-12-23, alternating, each on a fresh stack. v0.55.0
+started in 309 to 319 ms (median 311) and idled at 26 to 29 MB (median 27).
+v0.69.2 started in 371 to 455 ms (median 382.5) and idled at 41 to 42 MB
+(median 42). On one machine the engine therefore starts about 70 ms later
+and idles about 15 MB higher than v0.55.0, a larger rise in cold start than
+the table's 12 percent, which compares two machines. Both stay far below
+the strongest competitor: Payload idles at 152 MB and Strapi takes 2,272 ms
+to start.
