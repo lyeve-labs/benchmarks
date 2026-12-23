@@ -3,79 +3,79 @@
   "versionPin": "latest",
   "note": "LyEve's own numbers. Micro-benchmarks are MEASURED (Go testing.B, committed bench suite). End-to-end comparison values are TARGETs until promoted by a reference-host sweep. This file is one of the inputs to tools/generate-report.mjs.",
   "internals": {
-    "machine": "Intel Core Ultra 5 125H (18 threads)",
+    "machine": "AMD Ryzen 7 5700X 8-Core Processor (16 threads)",
     "os": "Linux 7.0, Ubuntu 26.04",
-    "goVersion": "1.27.2",
-    "measuredOn": "2026-10-20",
-    "source": "core bench suite (go test -bench -benchmem -count=5, median), commit 27d8c49 (v0.55.0)",
+    "goVersion": "1.27.5",
+    "measuredOn": "2026-12-23",
+    "source": "core bench suite (go test -bench -benchmem -count=5, median), commit 5edfa56 (v0.69.2)",
     "groups": [
       {
         "title": "Auth / crypto",
         "rows": [
           {
             "name": "JWT sign (HMAC)",
-            "display": "5.5 µs",
-            "raw": 5457,
+            "display": "5.3 µs",
+            "raw": 5297,
             "unit": "ns/op",
             "runs": 5,
             "range": [
-              5185,
-              5648
+              5284,
+              5399
             ]
           },
           {
             "name": "JWT verify (parse)",
-            "display": "6.1 µs",
-            "raw": 6109,
+            "display": "6.6 µs",
+            "raw": 6607,
             "unit": "ns/op",
             "runs": 5,
             "range": [
-              5866,
-              6650
+              6545,
+              6659
             ]
           },
           {
             "name": "Ed25519 sign",
-            "display": "15.9 µs",
-            "raw": 15888,
+            "display": "17.4 µs",
+            "raw": 17384,
             "unit": "ns/op",
             "runs": 5,
             "range": [
-              15839,
-              16149
+              17358,
+              17397
             ]
           },
           {
             "name": "Ed25519 verify",
-            "display": "36.4 µs",
-            "raw": 36357,
+            "display": "41.5 µs",
+            "raw": 41458,
             "unit": "ns/op",
             "runs": 5,
             "range": [
-              36290,
-              36891
+              41280,
+              41756
             ]
           },
           {
             "name": "Password hash (bcrypt, cost 10)",
-            "display": "48 ms",
-            "raw": 47968014,
+            "display": "45 ms",
+            "raw": 44980934,
             "unit": "ns/op",
             "runs": 5,
             "range": [
-              47895478,
-              48671441
+              44932057,
+              45019366
             ]
           },
           {
             "name": "Password hash (argon2id)",
-            "display": "17 ms",
-            "raw": 17300579,
+            "display": "12 ms",
+            "raw": 12059743,
             "unit": "ns/op",
             "runs": 5,
             "range": [
-              16652489,
-              17808043
+              11977242,
+              12373332
             ]
           }
         ]
@@ -85,35 +85,35 @@
         "rows": [
           {
             "name": "PostgreSQL passthrough",
-            "display": "2.1 ns",
-            "raw": 2.113,
+            "display": "2.8 ns",
+            "raw": 2.818,
             "unit": "ns/op",
             "runs": 5,
             "range": [
-              2.085,
-              2.142
+              2.813,
+              2.822
             ]
           },
           {
             "name": "MySQL rewrite ($N → ?)",
-            "display": "258 ns",
-            "raw": 258.2,
+            "display": "239 ns",
+            "raw": 238.5,
             "unit": "ns/op",
             "runs": 5,
             "range": [
-              255.8,
-              269.8
+              237.1,
+              242.5
             ]
           },
           {
             "name": "MSSQL rewrite ($N → @pN)",
-            "display": "236 ns",
-            "raw": 236.1,
+            "display": "218 ns",
+            "raw": 217.9,
             "unit": "ns/op",
             "runs": 5,
             "range": [
-              228.7,
-              247.3
+              217.2,
+              219.7
             ]
           }
         ]
@@ -122,36 +122,25 @@
         "title": "Middleware",
         "rows": [
           {
-            "name": "Full stack (4 middlewares)",
-            "display": "4.9 µs",
-            "raw": 4898,
-            "unit": "ns/op",
-            "runs": 5,
-            "range": [
-              4657,
-              5527
-            ]
-          },
-          {
             "name": "Tenant header (no-op)",
-            "display": "508 ns",
-            "raw": 508.4,
+            "display": "502 ns",
+            "raw": 502.1,
             "unit": "ns/op",
             "runs": 5,
             "range": [
-              495.9,
-              516.5
+              501,
+              514.8
             ]
           },
           {
-            "name": "Rate limiter (allow)",
+            "name": "Rate limiter (allow, one address)",
             "display": "2.2 µs",
-            "raw": 2167,
+            "raw": 2151,
             "unit": "ns/op",
             "runs": 5,
             "range": [
-              2138,
-              2200
+              2140,
+              2169
             ]
           }
         ]

@@ -459,3 +459,19 @@ profile's mix a free run leaves out, and each free result now names that
 share. It is 80 percent for the search-heavy knowledge base, all of its search
 traffic, and 50 percent for the operations dashboard, so neither figure
 describes the traffic that gives its profile its name.
+
+## 15. Every target re-measured on 2026-12-23, on the published v0.69.2 image
+
+This sweep pulled `ghcr.io/lyeve-labs/lyeve-core:0.69.2` (revision `5edfa56`) and ran it as shipped. `targets.json` and the compose file now name that tag. Every target on 2026-12-23: four repetitions, interleaved (lyeve, strapi, directus, payload, then again), each on a fresh stack. Every kept run started and ended below load 4. Each application profile ran three times.
+
+| Metric | LyEve, 2026-10-20 (v0.55.0) | LyEve, 2026-12-23 (v0.69.2) | Strongest competitor, 2026-12-23 |
+|---:|---:|---:|---:|
+| Image size | 83 MB | 99 MB | 970 MB (Directus) |
+| Idle memory | 27.5 MB | 41 MB | 152 MB (Payload) |
+| P99 read-by-id | 1.8 ms | 1 ms | 2.4 ms (Payload) |
+| P99 list-50 | 2.8 ms | 1.4 ms | 3.1 ms (Directus) |
+| P99 create | 7.6 ms | 1.7 ms | 3.5 ms (Payload) |
+| P99 filter | 2.5 ms | 1.3 ms | 2.7 ms (Payload) |
+| Cold start | 335 ms | 376.5 ms | 2,272 ms (Strapi) |
+
+The binary is 93,098,108 bytes, the image unpacks to 99,336,192 bytes and its compressed amd64 layers are 35.1 MB, against 77,205,628, 82,964,480 and 30.2 MB for v0.55.0.

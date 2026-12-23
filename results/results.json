@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-10-20",
+  "generatedAt": "2026-12-23",
   "sourceRepo": "LyEve-Labs/benchmarks",
   "reference": {
     "host": "local-rig",
@@ -29,7 +29,7 @@
       "runtimeDetail": "single compiled binary",
       "kind": "self-host",
       "site": "https://lyeve.com",
-      "versionPin": "0.55.0"
+      "versionPin": "0.69.2"
     },
     {
       "id": "strapi",
@@ -68,22 +68,22 @@
       "note": "Uncompressed image: the sum of its layers from `docker history` (amd64). A compiled Go binary against a Node runtime plus node_modules.",
       "values": {
         "lyeve": {
-          "value": 83,
-          "min": 83,
-          "max": 83,
+          "value": 99,
+          "min": 99,
+          "max": 99,
           "runs": 4,
           "provenance": "measured",
           "detail": "median of 4 runs, each on a fresh stack",
-          "asOf": "2026-10-20"
+          "asOf": "2026-12-23"
         },
         "strapi": {
-          "value": 1884,
-          "min": 1884,
-          "max": 1884,
+          "value": 1596,
+          "min": 1596,
+          "max": 1596,
           "runs": 4,
           "provenance": "measured",
           "detail": "median of 4 runs, each on a fresh stack",
-          "asOf": "2026-10-20"
+          "asOf": "2026-12-23"
         },
         "directus": {
           "value": 970,
@@ -92,19 +92,19 @@
           "runs": 4,
           "provenance": "measured",
           "detail": "median of 4 runs, each on a fresh stack",
-          "asOf": "2026-10-20"
+          "asOf": "2026-12-23"
         },
         "payload": {
-          "value": 1994,
-          "min": 1994,
-          "max": 1994,
+          "value": 1624,
+          "min": 1624,
+          "max": 1624,
           "runs": 4,
           "provenance": "measured",
           "detail": "median of 4 runs, each on a fresh stack",
-          "asOf": "2026-10-20"
+          "asOf": "2026-12-23"
         }
       },
-      "lyeveLead": 11.7
+      "lyeveLead": 9.8
     },
     {
       "id": "M-mem-idle",
@@ -114,43 +114,43 @@
       "note": "Container memory from `docker stats` at rest after a restart, empty database, default config: the median of five samples taken after 45 seconds of settling. LyEve runs the free engine: every plugin compiled in, the free baseline started, no license.",
       "values": {
         "lyeve": {
-          "value": 27.5,
-          "min": 27,
-          "max": 29,
+          "value": 41,
+          "min": 40,
+          "max": 42,
           "runs": 4,
           "provenance": "measured",
           "detail": "median of 4 runs, each on a fresh stack",
-          "asOf": "2026-10-20"
+          "asOf": "2026-12-23"
         },
         "strapi": {
-          "value": 98,
-          "min": 98,
-          "max": 98,
+          "value": 184,
+          "min": 183,
+          "max": 184,
           "runs": 4,
           "provenance": "measured",
           "detail": "median of 4 runs, each on a fresh stack",
-          "asOf": "2026-10-20"
+          "asOf": "2026-12-23"
         },
         "directus": {
-          "value": 212.5,
-          "min": 212,
-          "max": 213,
+          "value": 210.5,
+          "min": 208,
+          "max": 211,
           "runs": 4,
           "provenance": "measured",
           "detail": "median of 4 runs, each on a fresh stack",
-          "asOf": "2026-10-20"
+          "asOf": "2026-12-23"
         },
         "payload": {
-          "value": 103,
-          "min": 102,
-          "max": 103,
+          "value": 152,
+          "min": 151,
+          "max": 152,
           "runs": 4,
           "provenance": "measured",
           "detail": "median of 4 runs, each on a fresh stack",
-          "asOf": "2026-10-20"
+          "asOf": "2026-12-23"
         }
       },
-      "lyeveLead": 3.6
+      "lyeveLead": 3.7
     },
     {
       "id": "S01-p99",
@@ -160,47 +160,43 @@
       "note": "One record by id at 500 req/s (scenario S01).",
       "values": {
         "lyeve": {
-          "value": 1.8,
-          "min": 1.8,
-          "max": 1.9,
+          "value": 1,
+          "min": 0.9,
+          "max": 1,
           "runs": 4,
           "provenance": "measured",
           "detail": "median of 4 runs, each on a fresh stack",
-          "asOf": "2026-10-20"
+          "asOf": "2026-12-23"
         },
         "strapi": {
-          "value": 719.2,
-          "min": 698.2,
-          "max": 755.7,
+          "value": 92.3,
+          "min": 17.3,
+          "max": 117.2,
           "runs": 4,
           "provenance": "measured",
           "detail": "median of 4 runs, each on a fresh stack",
-          "asOf": "2026-10-20",
-          "served": {
-            "rps": 306,
-            "offered": 500
-          }
+          "asOf": "2026-12-23"
         },
         "directus": {
-          "value": 67.6,
-          "min": 33.1,
-          "max": 88.2,
+          "value": 4.9,
+          "min": 4.8,
+          "max": 5,
           "runs": 4,
           "provenance": "measured",
           "detail": "median of 4 runs, each on a fresh stack",
-          "asOf": "2026-10-20"
+          "asOf": "2026-12-23"
         },
         "payload": {
-          "value": 8,
-          "min": 6.8,
-          "max": 10.9,
+          "value": 2.4,
+          "min": 2.4,
+          "max": 2.5,
           "runs": 4,
           "provenance": "measured",
           "detail": "median of 4 runs, each on a fresh stack",
-          "asOf": "2026-10-20"
+          "asOf": "2026-12-23"
         }
       },
-      "lyeveLead": 4.4
+      "lyeveLead": 2.4
     },
     {
       "id": "S02-p99",
@@ -210,47 +206,47 @@
       "note": "First page of 50 at 300 req/s (scenario S02).",
       "values": {
         "lyeve": {
-          "value": 2.8,
-          "min": 2.8,
-          "max": 2.9,
+          "value": 1.4,
+          "min": 1.3,
+          "max": 1.5,
           "runs": 4,
           "provenance": "measured",
           "detail": "median of 4 runs, each on a fresh stack",
-          "asOf": "2026-10-20"
+          "asOf": "2026-12-23"
         },
         "strapi": {
-          "value": 1615.8,
-          "min": 1546.6,
-          "max": 1769.6,
+          "value": 1040.5,
+          "min": 1022.9,
+          "max": 1118.4,
           "runs": 4,
           "provenance": "measured",
           "detail": "median of 4 runs, each on a fresh stack",
-          "asOf": "2026-10-20",
+          "asOf": "2026-12-23",
           "served": {
-            "rps": 131,
+            "rps": 201,
             "offered": 300
           }
         },
         "directus": {
-          "value": 12.5,
-          "min": 11.4,
-          "max": 17.7,
+          "value": 3.1,
+          "min": 3.1,
+          "max": 3.2,
           "runs": 4,
           "provenance": "measured",
           "detail": "median of 4 runs, each on a fresh stack",
-          "asOf": "2026-10-20"
+          "asOf": "2026-12-23"
         },
         "payload": {
-          "value": 9.4,
-          "min": 8.1,
-          "max": 16.2,
+          "value": 3.1,
+          "min": 3.1,
+          "max": 3.4,
           "runs": 4,
           "provenance": "measured",
           "detail": "median of 4 runs, each on a fresh stack",
-          "asOf": "2026-10-20"
+          "asOf": "2026-12-23"
         }
       },
-      "lyeveLead": 3.4
+      "lyeveLead": 2.2
     },
     {
       "id": "S03-p99",
@@ -260,43 +256,43 @@
       "note": "Create one record at 100 req/s (scenario S03).",
       "values": {
         "lyeve": {
-          "value": 7.6,
-          "min": 6.2,
-          "max": 8.4,
+          "value": 1.7,
+          "min": 1.7,
+          "max": 2.1,
           "runs": 4,
           "provenance": "measured",
           "detail": "median of 4 runs, each on a fresh stack",
-          "asOf": "2026-10-20"
+          "asOf": "2026-12-23"
         },
         "strapi": {
-          "value": 18.4,
-          "min": 17.9,
-          "max": 29.1,
+          "value": 7.4,
+          "min": 7.1,
+          "max": 7.7,
           "runs": 4,
           "provenance": "measured",
           "detail": "median of 4 runs, each on a fresh stack",
-          "asOf": "2026-10-20"
+          "asOf": "2026-12-23"
         },
         "directus": {
-          "value": 11,
-          "min": 9.5,
-          "max": 12.9,
+          "value": 5.1,
+          "min": 5,
+          "max": 5.2,
           "runs": 4,
           "provenance": "measured",
           "detail": "median of 4 runs, each on a fresh stack",
-          "asOf": "2026-10-20"
+          "asOf": "2026-12-23"
         },
         "payload": {
-          "value": 7.8,
-          "min": 7.6,
-          "max": 8.6,
+          "value": 3.5,
+          "min": 3.3,
+          "max": 3.8,
           "runs": 4,
           "provenance": "measured",
           "detail": "median of 4 runs, each on a fresh stack",
-          "asOf": "2026-10-20"
+          "asOf": "2026-12-23"
         }
       },
-      "lyeveLead": 1
+      "lyeveLead": 2.1
     },
     {
       "id": "S04-p99",
@@ -306,47 +302,43 @@
       "note": "Filter by an indexed field, 25 rows, at 200 req/s (scenario S04). Each run first proves the filter applies: a value no record holds must return no rows, and a real value must return only matching rows.",
       "values": {
         "lyeve": {
-          "value": 2.5,
-          "min": 2.5,
-          "max": 2.5,
+          "value": 1.3,
+          "min": 1.2,
+          "max": 1.4,
           "runs": 4,
           "provenance": "measured",
           "detail": "median of 4 runs, each on a fresh stack",
-          "asOf": "2026-10-20"
+          "asOf": "2026-12-23"
         },
         "strapi": {
-          "value": 1479.9,
-          "min": 1363.7,
-          "max": 2412,
+          "value": 14.1,
+          "min": 13.6,
+          "max": 14.7,
           "runs": 4,
           "provenance": "measured",
           "detail": "median of 4 runs, each on a fresh stack",
-          "asOf": "2026-10-20",
-          "served": {
-            "rps": 149,
-            "offered": 200
-          }
+          "asOf": "2026-12-23"
         },
         "directus": {
-          "value": 5.9,
-          "min": 5.7,
-          "max": 6.3,
+          "value": 3.3,
+          "min": 3.1,
+          "max": 3.4,
           "runs": 4,
           "provenance": "measured",
           "detail": "median of 4 runs, each on a fresh stack",
-          "asOf": "2026-10-20"
+          "asOf": "2026-12-23"
         },
         "payload": {
-          "value": 6,
-          "min": 5.9,
-          "max": 6,
+          "value": 2.7,
+          "min": 2.6,
+          "max": 4.2,
           "runs": 4,
           "provenance": "measured",
           "detail": "median of 4 runs, each on a fresh stack",
-          "asOf": "2026-10-20"
+          "asOf": "2026-12-23"
         }
       },
-      "lyeveLead": 2.4
+      "lyeveLead": 2.1
     },
     {
       "id": "S05-p99",
@@ -358,30 +350,30 @@
         "lyeve": {
           "provenance": "pending",
           "reason": "over the error budget in 4 of 4 runs: the free tier allows five logins per fifteen minutes per address and refuses the rest with 429. Changing the limit needs a license",
-          "asOf": "2026-10-20"
+          "asOf": "2026-12-23"
         },
         "strapi": {
           "provenance": "pending",
           "reason": "over the error budget in 4 of 4 runs: the stock users-permissions plugin rate-limits /api/auth/local and refuses the burst with 429",
-          "asOf": "2026-10-20"
+          "asOf": "2026-12-23"
         },
         "directus": {
-          "value": 505.6,
-          "min": 505.5,
-          "max": 505.8,
+          "value": 503.2,
+          "min": 503.1,
+          "max": 503.9,
           "runs": 4,
           "provenance": "measured",
           "detail": "median of 4 runs, each on a fresh stack",
-          "asOf": "2026-10-20"
+          "asOf": "2026-12-23"
         },
         "payload": {
-          "value": 63,
-          "min": 61.8,
-          "max": 65,
+          "value": 55.9,
+          "min": 54.8,
+          "max": 61.2,
           "runs": 4,
           "provenance": "measured",
           "detail": "median of 4 runs, each on a fresh stack",
-          "asOf": "2026-10-20"
+          "asOf": "2026-12-23"
         }
       },
       "lyeveLead": null
@@ -394,119 +386,119 @@
       "note": "From `docker start` of a stopped container to the first request the application serves (includes DB connect and migration check), polled every 50 ms.",
       "values": {
         "lyeve": {
-          "value": 335,
-          "min": 323,
-          "max": 345,
+          "value": 376.5,
+          "min": 375,
+          "max": 391,
           "runs": 4,
           "provenance": "measured",
           "detail": "median of 4 runs, each on a fresh stack",
-          "asOf": "2026-10-20"
+          "asOf": "2026-12-23"
         },
         "strapi": {
-          "value": 2377.5,
-          "min": 1699,
-          "max": 2795,
+          "value": 2272,
+          "min": 2232,
+          "max": 2328,
           "runs": 4,
           "provenance": "measured",
           "detail": "median of 4 runs, each on a fresh stack",
-          "asOf": "2026-10-20"
+          "asOf": "2026-12-23"
         },
         "directus": {
-          "value": 5027.5,
-          "min": 4987,
-          "max": 5135,
+          "value": 5881,
+          "min": 5873,
+          "max": 5930,
           "runs": 4,
           "provenance": "measured",
           "detail": "median of 4 runs, each on a fresh stack",
-          "asOf": "2026-10-20"
+          "asOf": "2026-12-23"
         },
         "payload": {
-          "value": 2721,
-          "min": 2636,
-          "max": 2843,
+          "value": 2583,
+          "min": 2503,
+          "max": 2713,
           "runs": 4,
           "provenance": "measured",
           "detail": "median of 4 runs, each on a fresh stack",
-          "asOf": "2026-10-20"
+          "asOf": "2026-12-23"
         }
       },
-      "lyeveLead": 7.1
+      "lyeveLead": 6
     }
   ],
   "internals": {
-    "machine": "Intel Core Ultra 5 125H (18 threads)",
+    "machine": "AMD Ryzen 7 5700X 8-Core Processor (16 threads)",
     "os": "Linux 7.0, Ubuntu 26.04",
-    "goVersion": "1.27.2",
-    "measuredOn": "2026-10-20",
-    "source": "core bench suite (go test -bench -benchmem -count=5, median), commit 27d8c49 (v0.55.0)",
+    "goVersion": "1.27.5",
+    "measuredOn": "2026-12-23",
+    "source": "core bench suite (go test -bench -benchmem -count=5, median), commit 5edfa56 (v0.69.2)",
     "groups": [
       {
         "title": "Auth / crypto",
         "rows": [
           {
             "name": "JWT sign (HMAC)",
-            "display": "5.5 µs",
-            "raw": 5457,
+            "display": "5.3 µs",
+            "raw": 5297,
             "unit": "ns/op",
             "runs": 5,
             "range": [
-              5185,
-              5648
+              5284,
+              5399
             ]
           },
           {
             "name": "JWT verify (parse)",
-            "display": "6.1 µs",
-            "raw": 6109,
+            "display": "6.6 µs",
+            "raw": 6607,
             "unit": "ns/op",
             "runs": 5,
             "range": [
-              5866,
-              6650
+              6545,
+              6659
             ]
           },
           {
             "name": "Ed25519 sign",
-            "display": "15.9 µs",
-            "raw": 15888,
+            "display": "17.4 µs",
+            "raw": 17384,
             "unit": "ns/op",
             "runs": 5,
             "range": [
-              15839,
-              16149
+              17358,
+              17397
             ]
           },
           {
             "name": "Ed25519 verify",
-            "display": "36.4 µs",
-            "raw": 36357,
+            "display": "41.5 µs",
+            "raw": 41458,
             "unit": "ns/op",
             "runs": 5,
             "range": [
-              36290,
-              36891
+              41280,
+              41756
             ]
           },
           {
             "name": "Password hash (bcrypt, cost 10)",
-            "display": "48 ms",
-            "raw": 47968014,
+            "display": "45 ms",
+            "raw": 44980934,
             "unit": "ns/op",
             "runs": 5,
             "range": [
-              47895478,
-              48671441
+              44932057,
+              45019366
             ]
           },
           {
             "name": "Password hash (argon2id)",
-            "display": "17 ms",
-            "raw": 17300579,
+            "display": "12 ms",
+            "raw": 12059743,
             "unit": "ns/op",
             "runs": 5,
             "range": [
-              16652489,
-              17808043
+              11977242,
+              12373332
             ]
           }
         ]
@@ -516,35 +508,35 @@
         "rows": [
           {
             "name": "PostgreSQL passthrough",
-            "display": "2.1 ns",
-            "raw": 2.113,
+            "display": "2.8 ns",
+            "raw": 2.818,
             "unit": "ns/op",
             "runs": 5,
             "range": [
-              2.085,
-              2.142
+              2.813,
+              2.822
             ]
           },
           {
             "name": "MySQL rewrite ($N → ?)",
-            "display": "258 ns",
-            "raw": 258.2,
+            "display": "239 ns",
+            "raw": 238.5,
             "unit": "ns/op",
             "runs": 5,
             "range": [
-              255.8,
-              269.8
+              237.1,
+              242.5
             ]
           },
           {
             "name": "MSSQL rewrite ($N → @pN)",
-            "display": "236 ns",
-            "raw": 236.1,
+            "display": "218 ns",
+            "raw": 217.9,
             "unit": "ns/op",
             "runs": 5,
             "range": [
-              228.7,
-              247.3
+              217.2,
+              219.7
             ]
           }
         ]
@@ -553,36 +545,25 @@
         "title": "Middleware",
         "rows": [
           {
-            "name": "Full stack (4 middlewares)",
-            "display": "4.9 µs",
-            "raw": 4898,
-            "unit": "ns/op",
-            "runs": 5,
-            "range": [
-              4657,
-              5527
-            ]
-          },
-          {
             "name": "Tenant header (no-op)",
-            "display": "508 ns",
-            "raw": 508.4,
+            "display": "502 ns",
+            "raw": 502.1,
             "unit": "ns/op",
             "runs": 5,
             "range": [
-              495.9,
-              516.5
+              501,
+              514.8
             ]
           },
           {
-            "name": "Rate limiter (allow)",
+            "name": "Rate limiter (allow, one address)",
             "display": "2.2 µs",
-            "raw": 2167,
+            "raw": 2151,
             "unit": "ns/op",
             "runs": 5,
             "range": [
-              2138,
-              2200
+              2140,
+              2169
             ]
           }
         ]
@@ -761,19 +742,19 @@
         "provenance": "measured",
         "runs": 3,
         "throughput_rps": 200,
-        "p50_ms": 1.4,
-        "p95_ms": 2,
-        "p99_ms": 2.5,
+        "p50_ms": 0.7,
+        "p95_ms": 1,
+        "p99_ms": 1.2,
         "p95_ms_range": [
-          2,
-          2.1
+          1,
+          1
         ],
         "p99_ms_range": [
-          2.5,
-          2.6
+          1.2,
+          1.2
         ],
         "error_rate": 0,
-        "asOf": "2026-10-20"
+        "asOf": "2026-12-23"
       }
     },
     {
@@ -833,19 +814,19 @@
         "provenance": "measured",
         "runs": 3,
         "throughput_rps": 200,
-        "p50_ms": 1.4,
-        "p95_ms": 2,
-        "p99_ms": 2.5,
+        "p50_ms": 0.7,
+        "p95_ms": 0.9,
+        "p99_ms": 1.1,
         "p95_ms_range": [
-          1.9,
-          2
+          0.9,
+          0.9
         ],
         "p99_ms_range": [
-          2.4,
-          2.5
+          1.1,
+          1.2
         ],
         "error_rate": 0,
-        "asOf": "2026-10-20"
+        "asOf": "2026-12-23"
       }
     },
     {
@@ -917,19 +898,19 @@
         "provenance": "measured",
         "runs": 3,
         "throughput_rps": 150,
-        "p50_ms": 1.5,
-        "p95_ms": 2.2,
-        "p99_ms": 2.8,
+        "p50_ms": 0.7,
+        "p95_ms": 0.9,
+        "p99_ms": 1.1,
         "p95_ms_range": [
-          2.1,
-          2.2
+          0.9,
+          0.9
         ],
         "p99_ms_range": [
-          2.7,
-          2.9
+          1,
+          1.1
         ],
         "error_rate": 0,
-        "asOf": "2026-10-20"
+        "asOf": "2026-12-23"
       }
     },
     {
@@ -989,19 +970,19 @@
         "provenance": "measured",
         "runs": 3,
         "throughput_rps": 200,
-        "p50_ms": 1.4,
-        "p95_ms": 3.5,
-        "p99_ms": 4.4,
+        "p50_ms": 0.7,
+        "p95_ms": 2,
+        "p99_ms": 2.2,
         "p95_ms_range": [
-          3.5,
-          3.5
+          2,
+          2
         ],
         "p99_ms_range": [
-          4.4,
-          4.5
+          2.2,
+          2.3
         ],
         "error_rate": 0,
-        "asOf": "2026-10-20"
+        "asOf": "2026-12-23"
       }
     },
     {
@@ -1061,19 +1042,19 @@
         "provenance": "measured",
         "runs": 3,
         "throughput_rps": 200,
-        "p50_ms": 1.5,
-        "p95_ms": 2.1,
-        "p99_ms": 2.5,
+        "p50_ms": 0.8,
+        "p95_ms": 1,
+        "p99_ms": 1.3,
         "p95_ms_range": [
-          2,
-          2.1
+          1,
+          1.1
         ],
         "p99_ms_range": [
-          2.5,
-          2.5
+          1.2,
+          1.3
         ],
         "error_rate": 0,
-        "asOf": "2026-10-20"
+        "asOf": "2026-12-23"
       }
     },
     {
@@ -1144,19 +1125,19 @@
         "provenance": "measured",
         "runs": 3,
         "throughput_rps": 200,
-        "p50_ms": 1.4,
-        "p95_ms": 2.1,
-        "p99_ms": 2.6,
+        "p50_ms": 0.7,
+        "p95_ms": 1,
+        "p99_ms": 1.3,
         "p95_ms_range": [
-          2,
-          2.2
+          1,
+          1.1
         ],
         "p99_ms_range": [
-          2.4,
-          2.7
+          1.3,
+          1.4
         ],
         "error_rate": 0,
-        "asOf": "2026-10-20"
+        "asOf": "2026-12-23"
       }
     },
     {
@@ -1232,19 +1213,19 @@
         "provenance": "measured",
         "runs": 3,
         "throughput_rps": 180,
-        "p50_ms": 1.4,
-        "p95_ms": 2,
-        "p99_ms": 2.4,
+        "p50_ms": 0.7,
+        "p95_ms": 1,
+        "p99_ms": 1.2,
         "p95_ms_range": [
-          1.9,
-          2
+          0.9,
+          1
         ],
         "p99_ms_range": [
-          2.3,
-          2.5
+          1.1,
+          1.3
         ],
         "error_rate": 0,
-        "asOf": "2026-10-20"
+        "asOf": "2026-12-23"
       }
     },
     {
@@ -1328,19 +1309,19 @@
         "provenance": "measured",
         "runs": 3,
         "throughput_rps": 250,
-        "p50_ms": 1.4,
-        "p95_ms": 1.9,
-        "p99_ms": 2.3,
+        "p50_ms": 0.8,
+        "p95_ms": 1,
+        "p99_ms": 1.2,
         "p95_ms_range": [
-          1.9,
-          2
+          1,
+          1
         ],
         "p99_ms_range": [
-          2.3,
-          2.5
+          1.2,
+          1.3
         ],
         "error_rate": 0,
-        "asOf": "2026-10-20"
+        "asOf": "2026-12-23"
       }
     },
     {
@@ -1400,19 +1381,19 @@
         "provenance": "measured",
         "runs": 3,
         "throughput_rps": 180,
-        "p50_ms": 1.5,
-        "p95_ms": 2,
-        "p99_ms": 2.5,
+        "p50_ms": 0.8,
+        "p95_ms": 1,
+        "p99_ms": 1.2,
         "p95_ms_range": [
-          2,
-          2.1
+          1,
+          1
         ],
         "p99_ms_range": [
-          2.4,
-          2.5
+          1.2,
+          1.2
         ],
         "error_rate": 0,
-        "asOf": "2026-10-20"
+        "asOf": "2026-12-23"
       }
     },
     {
@@ -1484,19 +1465,19 @@
         "provenance": "measured",
         "runs": 3,
         "throughput_rps": 180,
-        "p50_ms": 1.6,
-        "p95_ms": 2.2,
-        "p99_ms": 2.6,
+        "p50_ms": 0.9,
+        "p95_ms": 1.3,
+        "p99_ms": 1.4,
         "p95_ms_range": [
-          2.1,
-          2.2
+          1.3,
+          1.3
         ],
         "p99_ms_range": [
-          2.5,
-          2.8
+          1.4,
+          1.5
         ],
         "error_rate": 0,
-        "asOf": "2026-10-20"
+        "asOf": "2026-12-23"
       }
     },
     {
@@ -1610,19 +1591,19 @@
         "provenance": "measured",
         "runs": 3,
         "throughput_rps": 180,
-        "p50_ms": 1.5,
-        "p95_ms": 2.5,
-        "p99_ms": 3.3,
+        "p50_ms": 0.8,
+        "p95_ms": 1.3,
+        "p99_ms": 1.6,
         "p95_ms_range": [
-          2.4,
-          2.5
+          1.3,
+          1.4
         ],
         "p99_ms_range": [
-          3.1,
-          3.3
+          1.5,
+          1.7
         ],
         "error_rate": 0,
-        "asOf": "2026-10-20"
+        "asOf": "2026-12-23"
       }
     },
     {
@@ -1717,19 +1698,19 @@
         "provenance": "measured",
         "runs": 3,
         "throughput_rps": 120,
-        "p50_ms": 1.6,
-        "p95_ms": 2.5,
-        "p99_ms": 3.2,
+        "p50_ms": 0.7,
+        "p95_ms": 1,
+        "p99_ms": 1.2,
         "p95_ms_range": [
-          2.3,
-          2.6
+          1,
+          1
         ],
         "p99_ms_range": [
-          2.9,
-          3.3
+          1.2,
+          1.3
         ],
         "error_rate": 0,
-        "asOf": "2026-10-20"
+        "asOf": "2026-12-23"
       }
     },
     {
@@ -1815,19 +1796,19 @@
         "provenance": "measured",
         "runs": 3,
         "throughput_rps": 200,
-        "p50_ms": 1.5,
-        "p95_ms": 2.9,
-        "p99_ms": 3.8,
+        "p50_ms": 0.9,
+        "p95_ms": 1.6,
+        "p99_ms": 1.9,
         "p95_ms_range": [
-          2.9,
-          3
+          1.6,
+          1.7
         ],
         "p99_ms_range": [
-          3.7,
-          3.8
+          1.9,
+          2
         ],
         "error_rate": 0,
-        "asOf": "2026-10-20"
+        "asOf": "2026-12-23"
       }
     },
     {
@@ -1901,19 +1882,19 @@
         "provenance": "measured",
         "runs": 3,
         "throughput_rps": 150,
-        "p50_ms": 2.8,
-        "p95_ms": 3.7,
-        "p99_ms": 4.8,
+        "p50_ms": 1.8,
+        "p95_ms": 2.1,
+        "p99_ms": 2.6,
         "p95_ms_range": [
-          3.6,
-          3.8
+          2,
+          2.2
         ],
         "p99_ms_range": [
-          4.6,
-          4.9
+          2.5,
+          2.7
         ],
         "error_rate": 0,
-        "asOf": "2026-10-20"
+        "asOf": "2026-12-23"
       }
     },
     {
@@ -1980,19 +1961,19 @@
         "provenance": "measured",
         "runs": 3,
         "throughput_rps": 200,
-        "p50_ms": 1.4,
-        "p95_ms": 1.9,
-        "p99_ms": 2.3,
+        "p50_ms": 0.7,
+        "p95_ms": 0.9,
+        "p99_ms": 1.1,
         "p95_ms_range": [
-          1.9,
-          1.9
+          0.9,
+          1
         ],
         "p99_ms_range": [
-          2.3,
-          2.4
+          1.1,
+          1.3
         ],
         "error_rate": 0,
-        "asOf": "2026-10-20"
+        "asOf": "2026-12-23"
       }
     },
     {
@@ -2180,48 +2161,48 @@
         "provenance": "measured",
         "runs": 3,
         "throughput_rps": 120,
-        "p50_ms": 1.7,
-        "p95_ms": 3.4,
-        "p99_ms": 4.5,
+        "p50_ms": 0.9,
+        "p95_ms": 1.9,
+        "p99_ms": 2.1,
         "p95_ms_range": [
-          3.3,
-          3.5
+          1.8,
+          1.9
         ],
         "p99_ms_range": [
-          4.2,
-          4.6
+          2,
+          2.3
         ],
         "error_rate": 0,
-        "asOf": "2026-10-20"
+        "asOf": "2026-12-23"
       }
     }
   ],
   "rig": {
     "note": "What the latest sweep ran on and how. tools/generate-report.mjs prints it at the top of RESULTS.md and copies it into results.json.",
-    "date": "2026-10-20 (every target, the application profiles and the micro-benchmarks)",
+    "date": "2026-12-23 (every target, the application profiles and the micro-benchmarks)",
     "machine": {
-      "cpu": "Intel Core Ultra 5 125H (18 threads)",
-      "memory": "32 GB RAM",
+      "cpu": "AMD Ryzen 7 5700X 8-Core Processor (16 threads)",
+      "memory": "61 GB RAM",
       "disk": "NVMe",
       "os": "Ubuntu 26.04, Linux 7.0",
-      "docker": "Docker 29.9 (containerd image store), Compose v2"
+      "docker": "Docker 29.10 (containerd image store), Compose v2"
     },
     "loadGenerator": "k6 2.3.0 on the same machine, constant arrival rate",
     "engine": {
-      "version": "v0.55.0",
-      "commit": "27d8c49",
-      "image": "ghcr.io/lyeve-labs/lyeve-core:0.55.0",
-      "description": "the published v0.55.0 image as it ships, with all 51 plugins compiled in, pulled rather than built. No license: the free baseline starts. Micro-benchmarks from the engine source at the same tag",
-      "binaryBytes": 77205628,
-      "imageLayersBytes": 82964480,
-      "imageCompressedMB": 30.2,
+      "version": "v0.69.2",
+      "commit": "5edfa56",
+      "image": "ghcr.io/lyeve-labs/lyeve-core:0.69.2",
+      "description": "the published v0.69.2 image as it ships, with all 53 plugins compiled in, pulled rather than built. No license: the free baseline starts. Micro-benchmarks from the engine source at the same tag",
+      "binaryBytes": 93098108,
+      "imageLayersBytes": 99336192,
+      "imageCompressedMB": 35.1,
       "previous": {
-        "version": "v0.51.2",
-        "commit": "da80fdd",
-        "date": "2026-10-05",
-        "binaryBytes": 72589472,
-        "imageLayersBytes": 78323712,
-        "imageCompressedMB": 27.6
+        "version": "v0.55.0",
+        "commit": "27d8c49",
+        "date": "2026-10-20",
+        "binaryBytes": 77205628,
+        "imageLayersBytes": 82964480,
+        "imageCompressedMB": 30.2
       }
     },
     "competitors": [
@@ -2238,7 +2219,7 @@
         "version": "3.11.0 on Next.js 15.1.0, built from the committed app on node:24-alpine"
       }
     ],
-    "repetitions": "Every target on 2026-10-20: four repetitions, interleaved (lyeve, strapi, directus, payload, then again), each on a fresh stack. Every kept run started and ended below load 4. Each application profile ran three times.",
+    "repetitions": "Every target on 2026-12-23: four repetitions, interleaved (lyeve, strapi, directus, payload, then again), each on a fresh stack. Every kept run started and ended below load 4. Each application profile ran three times.",
     "method": [
       "Every run brings the target's stack up from nothing, seeds the same 2,020 records from a fixed seed, and tears it down with its volumes afterwards.",
       "Each scenario gets a 10 s discarded warm-up, then a 60 s measured window. The published figure is the median of the runs. The range beneath it is the lowest and highest run.",
