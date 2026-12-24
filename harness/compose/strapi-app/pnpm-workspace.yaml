@@ -12,3 +12,8 @@ allowBuilds:
   core-js-pure: false
   esbuild: false
   sharp: true
+
+overrides:
+  # GHSA-26pv-57r2-4g6r and GHSA-6746-99mh-37fc, axios advisories fixed in
+  # 1.22.0. The Strapi admin and cloud CLI pin 1.20.0 exactly.
+  'axios@1.20.0': 1.23.0

@@ -1,7 +1,5 @@
 # Builds the Strapi app for the harness from the committed source in ./strapi-app
 # (which carries the article and category content types).
-# Strapi 5.6.0 declares Node 22 at most, so pnpm warns on Node 26. The app
-# builds and starts on it all the same.
 # node:26.15.1-alpine
 FROM node@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33
 WORKDIR /app

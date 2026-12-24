@@ -11,6 +11,7 @@ value and its provenance badge lives in [`results/RESULTS.md`](./results/RESULTS
 ## [Unreleased]
 
 - Re-measured every figure on the v0.69.2 engine image: the head-to-head, the application profiles and the micro-benchmarks.
+- The harness apps move to Payload 3.97.0 on Next.js 16.5.3 and to Strapi 5.68.0, which clears the dependency advisories against them. The published figures stay as measured on the earlier versions.
 
 ## [0.10.1] - 2026-12-22
 
