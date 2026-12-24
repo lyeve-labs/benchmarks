@@ -9,3 +9,9 @@ minimumReleaseAgeStrict: true
 allowBuilds:
   esbuild: false
   sharp: false
+
+# An override takes a patched release that no parent's range admits.
+overrides:
+  # GHSA-qm7q-q8h9-jg8q and GHSA-hrxw-jjj6-2g2j, DOMPurify sanitizer bypasses
+  # fixed in 3.5.0. The admin's code editor pins 3.4.17 exactly.
+  'monaco-editor>dompurify': 3.5.2
