@@ -37,7 +37,7 @@ for (const t of targets.targets) {
 // Postgres' first boot runs a setup server that listens on the socket alone and
 // then restarts, so a check that names no host lets the app start too early
 for (const t of targets.targets.filter((x) => x.compose)) {
-  const db = readFileSync(join(REPO, t.compose), 'utf8').match(/"pg_isready[^"]*"/)?.[0];
+  const db = readFileSync(join(REPO, t.compose), 'utf8').match(/^\s*test:.*"(pg_isready[^"]*)"/m)?.[1];
   check(db?.includes(' -h 127.0.0.1 '), `${t.compose}: the database health check must run pg_isready with -h 127.0.0.1`);
 }
 
