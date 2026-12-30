@@ -10,7 +10,7 @@ services:
       POSTGRES_PASSWORD: directus
       POSTGRES_DB: directus_bench
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U directus -d directus_bench"]
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U directus -d directus_bench"]
       interval: 2s
       timeout: 3s
       retries: 30

@@ -34,6 +34,13 @@ for (const t of targets.targets) {
   if (t.kind === 'hosted') check(!t.compose, `hosted target '${t.id}' should not declare a compose file`);
 }
 
+// Postgres' first boot runs a setup server that listens on the socket alone and
+// then restarts, so a check that names no host lets the app start too early
+for (const t of targets.targets.filter((x) => x.compose)) {
+  const db = readFileSync(join(REPO, t.compose), 'utf8').match(/^\s*test:.*"(pg_isready[^"]*)"/m)?.[1];
+  check(db?.includes(' -h 127.0.0.1 '), `${t.compose}: the database health check must run pg_isready with -h 127.0.0.1`);
+}
+
 // if results.json exists, no competitor cell may carry a bare fabricated number
 if (existsSync(join(REPO, 'results/results.json'))) {
   const results = read('results/results.json');

@@ -21,7 +21,7 @@ services:
       POSTGRES_PASSWORD: lyeve
       POSTGRES_DB: lyeve_bench
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U lyeve -d lyeve_bench"]
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U lyeve -d lyeve_bench"]
       interval: 2s
       timeout: 3s
       retries: 30
